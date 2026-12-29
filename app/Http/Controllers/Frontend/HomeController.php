@@ -23,7 +23,9 @@ class HomeController extends Controller
         ->withCount(['products' => function($query) {
             $query->where('is_active', true)->where('stock', '>', 0);
         }])
-        ->having('products_count', '>', 0)
+        ->whereHas('products', function($query) {
+            $query->where('is_active', true)->where('stock', '>', 0);
+        })
         ->limit(6)
         ->get();
 
